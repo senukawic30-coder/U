@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Locked for You ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #3b0a0a, #6b0f1a);
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+    }
+
+    .login-box, .content {
+        text-align: center;
+        padding: 30px;
+        border-radius: 20px;
+        background: rgba(0,0,0,0.4);
+        box-shadow: 0 0 25px rgba(255,0,80,0.4);
+        z-index: 2;
+    }
+
+    input {
+        padding: 10px;
+        border: none;
+        border-radius: 10px;
+        outline: none;
+        margin-top: 10px;
+        text-align: center;
+    }
+
+    button {
+        margin-top: 10px;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 10px;
+        background: #ff4d6d;
+        color: white;
+        cursor: pointer;
+    }
+
+    .hidden { display: none; }
+
+    h1 { color: #ff4d6d; }
+
+    .hearts {
+        font-size: 24px;
+        margin-bottom: 10px;
+    }
+
+    /* 🌹 Floating roses */
+    .rose {
+        position: absolute;
+        font-size: 25px;
+        animation: floatUp 8s linear infinite;
+        opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+        0% {
+            transform: translateY(100vh) translateX(0);
+            opacity: 0;
+        }
+        50% { opacity: 1; }
+        100% {
+            transform: translateY(-10vh) translateX(20px);
+            opacity: 0;
+        }
+    }
+
+    /* ❤️ Falling hearts */
+    .heart {
+        position: absolute;
+        top: -10px;
+        font-size: 18px;
+        animation: fall linear infinite;
+        opacity: 0.8;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(110vh);
+        }
+    }
+
+</style>
+</head>
+
+<body>
+
+<!-- Floating roses -->
+<script>
+    const roses = ["🌹","🌹","🌹","🌹","🌹"];
+    for(let i=0;i<10;i++){
+        let r = document.createElement("div");
+        r.className = "rose";
+        r.innerText = "🌹";
+        r.style.left = Math.random()*100 + "vw";
+        r.style.animationDuration = (5 + Math.random()*5) + "s";
+        document.body.appendChild(r);
+    }
+
+    const hearts = ["❤️","💖","💕"];
+    for(let i=0;i<25;i++){
+        let h = document.createElement("div");
+        h.className = "heart";
+        h.innerText = hearts[Math.floor(Math.random()*hearts.length)];
+        h.style.left = Math.random()*100 + "vw";
+        h.style.animationDuration = (3 + Math.random()*5) + "s";
+        h.style.fontSize = (12 + Math.random()*15) + "px";
+        document.body.appendChild(h);
+    }
+</script>
+
+<div class="login-box" id="loginBox">
+    <h2>🔒 Enter Password</h2>
+    <p>Only for someone special ❤️</p>
+    <input type="password" id="pass" placeholder="Password">
+    <br>
+    <button onclick="checkPass()">Unlock</button>
+</div>
+
+<div class="content hidden" id="content">
+    <div class="hearts">❤️🌹❤️🌹❤️</div>
+
+    <h1>I’m Sorry Baby 💔</h1>
+
+    <p>
+        I’m really sorry for nagging you all the time and asking for love<br>
+        even when you were giving your best…<br><br>
+
+        I didn’t mean to pressure you baby.<br>
+        I miss you… and I love you too ❤️<br><br>
+
+        You mean more than my words ever show.
+    </p>
+
+    <div class="hearts">💖❤️💖❤️💖</div>
+</div>
+
+<script>
+function checkPass() {
+    let input = document.getElementById("pass").value;
+
+    if (input === "hem") {
+        document.getElementById("loginBox").classList.add("hidden");
+        document.getElementById("content").classList.remove("hidden");
+    } else {
+        alert("Wrong password 😢 try again baby");
+    }
+}
+</script>
+
+</body>
+</html>
